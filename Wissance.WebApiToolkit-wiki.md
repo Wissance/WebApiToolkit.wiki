@@ -41,7 +41,12 @@ Using `Wissance.WebApiToolkit.Ef` we can simplify all these steps and create con
 
 ### 5 Examples
 
-There are multiple examples:
+There are a lot of different examples
+
+#### 5.1 REST API
+
+Even we have in this solution TestApp project with very basic implementation of REST API and gRPC services we have additional minimal examples in docs:
+1. [ReadOnly Controller](https://github.com/Wissance/WebApiToolkit/wiki/REST-Controllers-examples#11-readonly-rest-controller)
 
 ###
 
