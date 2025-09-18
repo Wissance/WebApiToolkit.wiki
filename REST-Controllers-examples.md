@@ -8,3 +8,28 @@ This page contains examples of how to `Create` REST Controllers with `Wissance.W
 This controller class contains the following methods:
 * `GET /api/[controller]/?[page={page}&size={size}&sort={sort}&order={order}]` to get collection of `PagedDataDto<T>` 
 * `GET /api/[controller]/{id}` to get one object by `id`
+
+Consider we have to create the Book Controller with `EntityFramework`:
+
+1. Create a book entity and implement the `IModelIdentifiable<T>` interface.
+```csharp
+public class BookEntity : IModelIdentifiable<int>
+{
+    public int Id {get; set;}
+    public string Title {get; set;}
+    public string Authors {get; set;} // for simplicity
+    public DateTimeOffset Created {get; set;}
+    public DateTimeOffset Updated {get; set;}
+}
+
+```
+
+2. And a BookDto
+```csharp
+public class BookDto
+{
+    public int Id {get; set;}
+    public string Title {get; set;}
+    public string Authors {get; set;} 
+}
+```
