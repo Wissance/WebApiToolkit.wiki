@@ -67,10 +67,11 @@ public static class BookFactory
 ```csharp
 public class BookManager : EfModelManager<BookDto, BookEntity, int, EmptyAdditionalFilters>
 {
-    public BookManager(ModelContext modelContext, ILoggerFactory loggerFactory) : base(modelContext, BookFactory.Create, loggerFactory)
-    {
-        _modelContext = modelContext;
-    }
+    public BookManager(ModelContext dbContext, Func<CodeEntity, IDictionary<string, string>, bool> filterFunc, Func<BookEntity, BookDto> createFunc, 
+                           ILoggerFactory loggerFactory) 
+            : base(dbContext, filterFunc, createFunc, null, null, loggerFactory)
+        {
+        } 
     
     private readonly ModelContext _modelContext;
 }
