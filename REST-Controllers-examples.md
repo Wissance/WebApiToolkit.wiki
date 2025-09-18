@@ -110,10 +110,6 @@ public class BookController : BasicCrudController<BookDto, BookEntity, int, Empt
 
 2. Extend Factory class with 2 function to perform `Create` and `Update` operations
 ```csharp
-```
-
-Pass Create && Update function to manager class:
-```csharp
 public static class BookFactory
 {
     public static BookDto Create(BookEntity entity)
@@ -145,7 +141,21 @@ public static class BookFactory
 }
 ```
 
-3. Extend Factory class with 
+Pass Create && Update function to manager class:
+```csharp
+public class BookManager : EfModelManager<BookDto, BookEntity, int, EmptyAdditionalFilters>
+{
+    public BookManager(ModelContext dbContext, Func<CodeEntity, IDictionary<string, string>, bool> filterFunc, Func<BookEntity, BookDto> createFunc, 
+                           ILoggerFactory loggerFactory) 
+            : base(dbContext, filterFunc, createFunc, BookFactory.Create, BookFactory.Update, loggerFactory)
+        {
+        } 
+    
+    private readonly ModelContext _modelContext;
+}
+
+```
+
 
 #### 1.3 BULK REST Controller
 ...tbd
