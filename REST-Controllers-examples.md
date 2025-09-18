@@ -88,3 +88,9 @@ public class BookController : BasicReadController<BookDto, BookEntity, int, Empt
     }
 }
 ```
+
+#### 1.2 FullCRUD REST Controller
+...tbd
+
+#### 1.3 BULK REST Controller
+...tbd
