@@ -114,6 +114,35 @@ public class BookController : BasicCrudController<BookDto, BookEntity, int, Empt
 
 Pass Create && Update function to manager class:
 ```csharp
+public static class BookFactory
+{
+    public static BookDto Create(BookEntity entity)
+    {
+        return new BookDto
+        {
+            Id = entity.Id,
+            Title = entity.Title,
+            Authors = entity.Authors;
+        };
+    }
+
+    public static BookEntity Create(BookDto dto)
+    {
+        BookEntity entity = new BookEntity()
+        {
+            Title = dto.Title,
+            Authors = dto.Authors;
+        };
+
+        return entity;
+    }
+
+    public static void Update(BookDto data, int id, BookEntity entity)
+    {
+        entity.Title = data.Title;
+        entity.Authors = data.Authors;
+    }
+}
 ```
 
 3. Extend Factory class with 
