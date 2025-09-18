@@ -63,7 +63,7 @@ public static class BookFactory
 }
 ```
 
-4. Declare manager class with a minimal amount of code
+4. Declare a manager class with a minimal amount of code
 ```csharp
 public class BookManager : EfModelManager<BookDto, BookEntity, int, EmptyAdditionalFilters>
 {
@@ -77,7 +77,7 @@ public class BookManager : EfModelManager<BookDto, BookEntity, int, EmptyAdditio
 }
 ```
 
-5. Declare a controller class with also minimal (like a Manager) amount of code:
+5. Declare a controller class with also a minimal (like a Manager above) amount of code:
 ```csharp
 [ApiController]
 public class BookController : BasicReadController<BookDto, BookEntity, int, EmptyAdditionalFilters>
