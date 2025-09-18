@@ -76,3 +76,15 @@ public class BookManager : EfModelManager<BookDto, BookEntity, int, EmptyAdditio
     private readonly ModelContext _modelContext;
 }
 ```
+
+5. Declare a controller class with also minimal (like a Manager) amount of code:
+```csharp
+[ApiController]
+public class BookController : BasicReadController<BookDto, BookEntity, int, EmptyAdditionalFilters>
+{
+    public BookController(BookManager manager)
+    {
+        Manager = manager;
+    }
+}
+```
