@@ -23,7 +23,10 @@ There are following main concepts:
 5. Translation from `TObj` to `TRes` and back is performed by `Factory` classes
 
 Therefore the main algorithm to create Application with `WebApiToolkit`:
-tbd...
+1. Create a set of entity classes (`TObj`/`TData`) that implements [`IModelIdentifiable`](https://github.com/Wissance/WebApiToolkit/blob/master/Wissance.WebApiToolkit/Wissance.WebApiToolkit.Data/Entity/IModelIdentifiable.cs) interface
+2. Create a set of entity representation as `TRes` (`DTO`) like `TRes Create(`TObj` entity)`
+3. Create a set of manager classes for pairs (`TRes`, `TObj`)
+4. Create Controllers that derives from [`BasicReadController`](https://github.com/Wissance/WebApiToolkit/blob/master/Wissance.WebApiToolkit/Wissance.WebApiToolkit.Core/Controllers/BasicReadController.cs), [`BasicCrudController`](https://github.com/Wissance/WebApiToolkit/blob/master/Wissance.WebApiToolkit/Wissance.WebApiToolkit.Core/Controllers/BasicCrudController.cs), or [`BasicBulkCrudController`](https://github.com/Wissance/WebApiToolkit/blob/master/Wissance.WebApiToolkit/Wissance.WebApiToolkit.Core/Controllers/BasicBulkCrudController.cs) or service corresponding to these Controllers classes
 
 ### Key Features
 
