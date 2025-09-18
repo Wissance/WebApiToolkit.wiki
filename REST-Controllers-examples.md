@@ -90,7 +90,10 @@ public class BookController : BasicReadController<BookDto, BookEntity, int, Empt
 ```
 
 #### 1.2 FullCRUD REST Controller
-...tbd
+`Full CRUD` controller (`BasicCrudController`) = basic read controller (`BasicReadController`) + `Create`, `Update`, and `Delete` operations :
+* `POST   /api/[controller]` - for a new object creation
+* `PUT    /api/[controller]/{id}` - for edit an object by id
+* `DELETE /api/[controller]/{id}` - for delete an object by id
 
 #### 1.3 BULK REST Controller
 ...tbd
