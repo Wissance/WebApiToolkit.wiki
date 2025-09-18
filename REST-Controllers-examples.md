@@ -2,7 +2,6 @@
 
 This page contains examples of how to `Create` REST Controllers with `Wissance.WebApiToolkit`.
 
-
 #### 1.1 ReadOnly REST Controller
 
 This controller class contains the following methods:
@@ -90,10 +89,34 @@ public class BookController : BasicReadController<BookDto, BookEntity, int, Empt
 ```
 
 #### 1.2 FullCRUD REST Controller
+
 `Full CRUD` controller (`BasicCrudController`) = basic read controller (`BasicReadController`) + `Create`, `Update`, and `Delete` operations :
 * `POST   /api/[controller]` - for a new object creation
 * `PUT    /api/[controller]/{id}` - for edit an object by id
 * `DELETE /api/[controller]/{id}` - for delete an object by id
+
+Consider the same `Book` Resources, all what we need:
+1. Change controller base class to `BasicCrudController`
+```csharp
+[ApiController]
+public class BookController : BasicCrudController<BookDto, BookEntity, int, EmptyAdditionalFilters>
+{
+    public BookController(BookManager manager)
+    {
+        Manager = manager;
+    }
+}
+```
+
+2. Extend Factory class with 2 function to perform `Create` and `Update` operations
+```csharp
+```
+
+Pass Create && Update function to manager class:
+```csharp
+```
+
+3. Extend Factory class with 
 
 #### 1.3 BULK REST Controller
 ...tbd
