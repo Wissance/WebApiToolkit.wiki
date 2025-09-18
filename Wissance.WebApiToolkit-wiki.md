@@ -34,7 +34,7 @@ Using `Wissance.WebApiToolkit.Ef` we can simplify all these steps and create con
 ### 4 Key Features
 
 1. Manager classes are using both for `gRPC` services and `REST API` Controllers, **supports BULK-operations**
-2. `Wissance.WebApiToolkit` has implementation of manager class that allows you **to run the most popular solution, **- `REST` Controllers with `EntityFramework` **quickly** and even [in 1 line of code](todo-add-link)
+2. `Wissance.WebApiToolkit` has implementation of manager class that allows you **to run the most popular solution, **- `REST` Controllers with `EntityFramework` **quickly** and even [in 1 line of code](https://github.com/Wissance/WebApiToolkit/wiki/REST-API-with-one-line-of-code)
 3. Paging and sorting works with `Ef` out of the box
 4. GET-methods filtering allows extending filters to controllers using the same method of base class; therefore, it could be easily reused, and such extending is supported by `Swagger`, all parameters are displaying
 5. Contains file manager and implementation baseds on [Web Folder](add link) and [Cloud S3](add link)
