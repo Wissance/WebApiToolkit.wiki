@@ -1,6 +1,6 @@
 ### 1 Introduction
 
-`Wissance.WebApiToolkit` is a set of libraries that helps to build `WebAPI` faster with a standardized manner and approach. We told `WebAPI` therefore we mean not only `REST` but also `gRPC` and `SignalR` too. `Wissance.WebApiToolkit` is well structured and contains reusable parts that allow you to combine them and extend default behavior. Core interfaces of `Wissance.WebApiToolkit` are independent from any specific technology and could be easily implemented with different techologies. There are full examples of usage, see [Examples](https://github.com/Wissance/WebApiToolkit/wiki/Wissance.WebApiToolkit-wiki#5 Examples) section
+`Wissance.WebApiToolkit` is a set of libraries that helps to build `WebAPI` faster with a standardized manner and approach. We told `WebAPI` therefore we mean not only `REST` but also `gRPC` and `SignalR` too. `Wissance.WebApiToolkit` is well structured and contains reusable parts that allow you to combine them and extend default behavior. Core interfaces of `Wissance.WebApiToolkit` are independent from any specific technology and could be easily implemented with different techologies. There are full examples of usage, see [Examples](https://github.com/Wissance/WebApiToolkit/wiki/Wissance.WebApiToolkit-wiki#5%20Examples) section
 
 ### 2 Solution structure (libraries)
 
