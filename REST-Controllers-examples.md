@@ -25,10 +25,15 @@ public class BookEntity : IModelIdentifiable<int>
 
 `ModelContext` **Must** derive from `DbContext` and have appropriate `DbSet<BookEntity>`
 ```csharp
-public class ModelContext : DbContext
+public interface IModelContext
 {
-    // ...
     DbSet<BookEntity> Books {get;set;}
+}
+
+public MoidelContext: DbContext<ModelContext>, IModelContext
+{
+    // todo: not mrntioned here constructor, entity mapping and so on
+    public DbSet<BookEntity> Books {get; set;}
 }
 ```
 
