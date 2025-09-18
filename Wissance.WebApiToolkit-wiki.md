@@ -6,8 +6,8 @@
 
 Solution contains multiple projects, **the most important** are:
 1. [`Wissance.WebApiToolkit.Core`](https://github.com/Wissance/WebApiToolkit/tree/master/Wissance.WebApiToolkit/Wissance.WebApiToolkit.Core) core interfaces and classes that minimally depend on libs and frameworks that are not part of FCL.
-2. [Wissance.WebApiToolkit.Ef](https://github.com/Wissance/WebApiToolkit/tree/master/Wissance.WebApiToolkit/Wissance.WebApiToolkit.Ef) implementations of base Core interfaces based on **`EntityFramework`** for managing persistent data
-3. [Wissance.WebApiToolkit.AWS.S3](https://github.com/Wissance/WebApiToolkit/tree/master/Wissance.WebApiToolkit/Wissance.WebApiToolkit.AWS.S3) implementation of the [`IFileManager`](https://github.com/Wissance/WebApiToolkit/blob/master/Wissance.WebApiToolkit/Wissance.WebApiToolkit.Core/Managers/IFileManager.cs) and other utils for working with files and directories with different S3 Cloud services (`AWS`, `Cloudflare R2`, `Yandex` and many others compatible by `API` with `Amazon`)
+2. [`Wissance.WebApiToolkit.Ef`](https://github.com/Wissance/WebApiToolkit/tree/master/Wissance.WebApiToolkit/Wissance.WebApiToolkit.Ef) implementations of base Core interfaces based on **`EntityFramework`** for managing persistent data
+3. [`Wissance.WebApiToolkit.AWS.S3`](https://github.com/Wissance/WebApiToolkit/tree/master/Wissance.WebApiToolkit/Wissance.WebApiToolkit.AWS.S3) implementation of the [`IFileManager`](https://github.com/Wissance/WebApiToolkit/blob/master/Wissance.WebApiToolkit/Wissance.WebApiToolkit.Core/Managers/IFileManager.cs) and other utils for working with files and directories with different S3 Cloud services (`AWS`, `Cloudflare R2`, `Yandex` and many others compatible by `API` with `Amazon`)
 
 ### Wissance.WebApiToolkit structure and components
 
@@ -23,10 +23,13 @@ There are following main concepts:
 5. Translation from `TObj` to `TRes` and back is performed by `Factory` classes
 
 Therefore the main algorithm to create Application with `WebApiToolkit`:
-1. Create a set of entity classes (`TObj`/`TData`) that implements [`IModelIdentifiable`](https://github.com/Wissance/WebApiToolkit/blob/master/Wissance.WebApiToolkit/Wissance.WebApiToolkit.Data/Entity/IModelIdentifiable.cs) interface
-2. Create a set of entity representation as `TRes` (`DTO`) like `TRes Create(`TObj` entity)`
+Therefore, the main algorithm to create an application with `WebApiToolkit`:
+1. Create a set of entity classes (`TObj`/`TData`) that implements the [`IModelIdentifiable`](https://github.com/Wissance/WebApiToolkit/blob/master/Wissance.WebApiToolkit/Wissance.WebApiToolkit.Data/Entity/IModelIdentifiable.cs) interface
+2. Create a set of entity representations as `TRes` (`DTO`) like `TRes Create(`TObj` entity)`
 3. Create a set of manager classes for pairs (`TRes`, `TObj`)
-4. Create Controllers that derives from [`BasicReadController`](https://github.com/Wissance/WebApiToolkit/blob/master/Wissance.WebApiToolkit/Wissance.WebApiToolkit.Core/Controllers/BasicReadController.cs), [`BasicCrudController`](https://github.com/Wissance/WebApiToolkit/blob/master/Wissance.WebApiToolkit/Wissance.WebApiToolkit.Core/Controllers/BasicCrudController.cs), or [`BasicBulkCrudController`](https://github.com/Wissance/WebApiToolkit/blob/master/Wissance.WebApiToolkit/Wissance.WebApiToolkit.Core/Controllers/BasicBulkCrudController.cs) or service corresponding to these Controllers classes
+4. Create controllers that derives from [`BasicReadController`](https://github.com/Wissance/WebApiToolkit/blob/master/Wissance.WebApiToolkit/Wissance.WebApiToolkit.Core/Controllers/BasicReadController.cs), [`BasicCrudController`](https://github.com/Wissance/WebApiToolkit/blob/master/Wissance.WebApiToolkit/Wissance.WebApiToolkit.Core/Controllers/BasicCrudController.cs), or [`BasicBulkCrudController`](https://github.com/Wissance/WebApiToolkit/blob/master/Wissance.WebApiToolkit/Wissance.WebApiToolkit.Core/Controllers/BasicBulkCrudController.cs) or service corresponding to these Controllers classes.
+
+Using `Wissance.WebApiToolkit.Ef` we can simplify all these steps and create controllers just with one line of code and `TObj` entity classes, but **there are some limitations** to such instant `API` creation; see [here](.add-when-ready)
 
 ### Key Features
 
