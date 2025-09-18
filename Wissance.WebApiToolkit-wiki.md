@@ -38,3 +38,7 @@ Using `Wissance.WebApiToolkit.Ef` we can simplify all these steps and create con
 ### Examples
 
 ...tbd
+
+### FAQ
+
+...tbd
