@@ -24,8 +24,8 @@ public class BookEntity : IModelIdentifiable<int>
 ```
 
 `ModelContext` **Must** derive from `DbContext` and have appropriate `DbSet<BookEntity>`
-```
-public ModelContext : DbContext
+```csharp
+public class ModelContext : DbContext
 {
     // ...
     DbSet<BookEntity> Books {get;set;}
