@@ -13,6 +13,17 @@ Solution contains multiple projects, **the most important** are:
 
 `Wissance.WebApiToolkit` structure is shown in the picture below:
 
+![WebApiToolkitStructure](https://github.com/Wissance/WebApiToolkit/blob/master/docs/WebApiToolkitStructure.png)
+
+There are following main concepts:
+1. The system is split on 3 main levels: `DTO`/`Message`, `Controller`/`Service`, and `Manager`
+2. All controller base operations are related to a specific `TObj` class (same for all operations).
+3. The result of the operation is represented with a `DTO`/`Message` object except for the `Delete` operation.
+4. There is an additional branch (file management) that does not yet have a generic controller (maybe in the future)
+5. Translation from `TObj` to `TRes` and back is performed by `Factory` classes
+
+Therefore the main algorithm to create Application with `WebApiToolkit`:
+tbd...
 
 ### Key Features
 
