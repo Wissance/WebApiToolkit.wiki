@@ -21,10 +21,18 @@ public class BookEntity : IModelIdentifiable<int>
     public DateTimeOffset Created {get; set;}
     public DateTimeOffset Updated {get; set;}
 }
-
 ```
 
-2. And a BookDto
+`ModelContext` **Must** derive from `DbContext` and have appropriate `DbSet<BookEntity>`
+```
+public ModelContext : DbContext
+{
+    // ...
+    DbSet<BookEntity> Books {get;set;}
+}
+```
+
+2. Create a `DTO` - BookDto
 ```csharp
 public class BookDto
 {
@@ -33,3 +41,21 @@ public class BookDto
     public string Authors {get; set;} 
 }
 ```
+
+3. Create a factory function
+```csharp
+public static class BookFactory
+{
+    public static BookDto Create(BookEntity entity)
+    {
+        return new BookDto
+        {
+            Id = entity.Id,
+            Title = entity.Title,
+            Authors = entity.Authors;
+        };
+    }
+}
+```
+
+4. That's all
