@@ -11,7 +11,8 @@ Solution contains multiple projects, **the most important** are:
 
 ### Wissance.WebApiToolkit structure and components
 
-...tbd
+`Wissance.WebApiToolkit` structure is shown in the picture below:
+
 
 ### Key Features
 
