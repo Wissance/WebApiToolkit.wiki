@@ -30,7 +30,7 @@ public interface IModelContext
     DbSet<BookEntity> Books {get;set;}
 }
 
-public MoidelContext: DbContext<ModelContext>, IModelContext
+public ModelContext: DbContext<ModelContext>, IModelContext
 {
     // todo: not mrntioned here constructor, entity mapping and so on
     public DbSet<BookEntity> Books {get; set;}
@@ -63,4 +63,15 @@ public static class BookFactory
 }
 ```
 
-4. That's all
+4. Declare manager class with a minimal amount of code
+```csharp
+public class BookManager : EfModelManager<BookDto, BookEntity, int, EmptyAdditionalFilters>
+{
+    public BookManager(ModelContext modelContext, ILoggerFactory loggerFactory) : base(modelContext, BookFactory.Create, loggerFactory)
+    {
+        _modelContext = modelContext;
+    }
+    
+    private readonly ModelContext _modelContext;
+}
+```
