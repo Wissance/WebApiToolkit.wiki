@@ -1,6 +1,6 @@
 ### Introduction
 
-`Wissance.WebApiToolkit` is a set of libraries that helps to build `WebAPI` faster with a standardized manner and approach. We told `WebAPI` therefore we mean not only `REST` but also `gRPC` and `SignalR` too. `Wissance.WebApiToolkit` is well structured and contains reusable parts that allow you to combine them and extend default behavior. Core interfaces of `Wissance.WebApiToolkit` are independent from any specific technology and could be easily implemented with different techologies.
+`Wissance.WebApiToolkit` is a set of libraries that helps to build `WebAPI` faster with a standardized manner and approach. We told `WebAPI` therefore we mean not only `REST` but also `gRPC` and `SignalR` too. `Wissance.WebApiToolkit` is well structured and contains reusable parts that allow you to combine them and extend default behavior. Core interfaces of `Wissance.WebApiToolkit` are independent from any specific technology and could be easily implemented with different techologies. There are full examples of usage, see [Examples](https://github.com/Wissance/WebApiToolkit/wiki/Wissance.WebApiToolkit-wiki#Examples) section
 
 ### Solution structure (libraries)
 
@@ -32,5 +32,9 @@ Therefore, the main algorithm to create an application with `WebApiToolkit`:
 Using `Wissance.WebApiToolkit.Ef` we can simplify all these steps and create controllers just with one line of code and `TObj` entity classes, but **there are some limitations** to such instant `API` creation; see [here](.add-when-ready)
 
 ### Key Features
+
+...tbd
+
+### Examples
 
 ...tbd
