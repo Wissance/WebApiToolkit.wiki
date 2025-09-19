@@ -41,11 +41,15 @@ Using `Wissance.WebApiToolkit.Ef` we can simplify all these steps and create con
 
 ### 5 Examples
 
-There are a lot of different examples
+There are a lot of different examples; the sections `5.1` and `5.2` show more theoretical description. There is the [WeatherControl](https://github.com/Wissance/WeatherControl) project that contains multiple examples on the same data.
+Fully prepared projects:
+1. [`REST API` with **Entity Framework**](https://github.com/Wissance/WeatherControl/tree/master/WeatherControl/Wissance.WeatherControl)
+2. [`REST API` with **edgedb**](https://github.com/Wissance/WeatherControl/tree/master/WeatherControl/Wissance.WeatherControl.WebApi.V2)
+3. [`REST API` with **Entity Framework** with automatic Controllers](https://github.com/Wissance/WeatherControl/tree/master/WeatherControl/Wissance.WeatherControl.SemiAuto.WebApi)
 
 #### 5.1 REST API
 
-Even we have in this solution TestApp project with very basic implementation of REST API and gRPC services we have additional minimal examples in docs:
+Even we have in this solution [TestApp](https://github.com/Wissance/WebApiToolkit/tree/master/Wissance.WebApiToolkit/Wissance.WebApiToolkit.TestApp) project with very basic implementation of [`REST API`](https://github.com/Wissance/WebApiToolkit/tree/master/Wissance.WebApiToolkit/Wissance.WebApiToolkit.TestApp/Controllers) and [`gRPC`](https://github.com/Wissance/WebApiToolkit/tree/master/Wissance.WebApiToolkit/Wissance.WebApiToolkit.TestApp/WebServices/Grpc) services we have additional minimal examples in docs:
 1. [ReadOnly Controller](https://github.com/Wissance/WebApiToolkit/wiki/REST-Controllers-examples#11-readonly-rest-controller)
 2. [FullCRUD Controller](https://github.com/Wissance/WebApiToolkit/wiki/REST-Controllers-examples#12-fullcrud-rest-controller)
 3. [Bulk Controller](add)
