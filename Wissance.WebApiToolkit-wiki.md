@@ -59,7 +59,8 @@ Even we have in this solution [TestApp](https://github.com/Wissance/WebApiToolki
 ...tbd
 
 ### FAQ
-1. How to use Authentication and Authorization
-2. Is this lib compatible with swagger
-3. How to add custom (non-standard) method
-4. How to implement event-driven logic
+1. How to use Authentication and Authorization ?                           **+ add answer**
+2. Is this lib compatible with swagger ?                                   **+ add answer**
+3. How to add custom (non-standard) method ?                               **+ add answer**
+4. How to implement event-driven logic ?                                   **+ add answer**
+5. Could I use another Database technology not only the EntityFramework ?  **+ add answer**
