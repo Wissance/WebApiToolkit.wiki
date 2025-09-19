@@ -59,7 +59,7 @@ Even we have in this solution [TestApp](https://github.com/Wissance/WebApiToolki
 We have not yet so much examples for `gRPC` as for `REST API` but we anyway there is a [full example](https://github.com/Wissance/WebApiToolkit/wiki/gRPC-service-example)
 
 ### FAQ
-1. How to use Authentication and Authorization ?                           **+ add answer**
+1. How to use Authentication and Authorization ?  See answer [here](https://github.com/Wissance/WebApiToolkit/wiki/Authentication-and-Authorization)
 2. Is this lib compatible with swagger ?                                   **+ add answer**
 3. How to add custom (non-standard) method ?                               **+ add answer**
 4. How to implement event-driven logic ?                                   **+ add answer**
