@@ -156,6 +156,22 @@ public class BookManager : EfModelManager<BookDto, BookEntity, int, EmptyAdditio
 
 ```
 
-
 #### 1.3 BULK REST Controller
-...tbd
+
+Full `CRUD` with `Bulk` operations (operations over multiple objects at once), Base class - BasicBulkCrudController = basic read controller (BasicReadController) + BulkCreate, BulkUpdate and BulkDelete operations, but all methods have route prefix - `/api/bulk/`:
+* `POST   /api/bulk/[controller]` - for a multiple new objects creation
+* `PUT    /api/bulk/[controller]` - for editing multiple objects
+* `DELETE /api/bulk/[controller]/{idList}` - for deleting multiple objects by ids.
+
+Since version `4.0` Managers with EntityFramework have default BulkCreate and BulkUpdate methods; therefore, considering the previously defined Book resource, the only thing we need is to change the Controller base class to `BasicBulkCrudController` : 
+
+```csharp
+[ApiController]
+public class BookController : BasicBulkCrudController<BookDto, BookEntity, int, EmptyAdditionalFilters>
+{
+    public BookController(BookManager manager)
+    {
+        Manager = manager;
+    }
+}
+```
