@@ -56,7 +56,7 @@ Even we have in this solution [TestApp](https://github.com/Wissance/WebApiToolki
 
 ### 5.2 gRPC
 
-...tbd
+We have not yet so much examples for `gRPC` as for `REST API` but we anyway there is a [full example](https://github.com/Wissance/WebApiToolkit/wiki/gRPC-service-example)
 
 ### FAQ
 1. How to use Authentication and Authorization ?                           **+ add answer**
