@@ -37,8 +37,23 @@ public class AdminController : Controller
     // Actions accessible only by users in the "Administrator" role
 }
 ```
-or just `[Authorize]` without arguments, this case could be easily done with `WebApiToolkit` but not with one line controller add until !53 is resolved.
+or just `[Authorize]` without arguments, this case could be easily done with `WebApiToolkit` but not with one line controller add until [this issue](https://github.com/Wissance/WebApiToolkit/issues/53) is resolved.
+
+But actually, the authorization server **MUST check access rights** on its side and return **403** if the user does not have access.
+
+`[AllowAnonymous]` permits access without identifying the user.
 
 2. Attributes on method
 ```csharp
+public class HomeController : Controller
+{
+    [Authorize(Roles = "Editor, Administrator")]
+    public IActionResult EditContent()
+    {
+        // Action accessible by users in "Editor" or "Administrator" roles
+        return View();
+    }
+}
 ```
+
+Could be done via override controller methods in derived Controller classes, but this doesn't look as good idea.
