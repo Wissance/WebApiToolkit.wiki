@@ -56,4 +56,4 @@ public class HomeController : Controller
 }
 ```
 
-Could be done via override controller methods in derived Controller classes, but this doesn't look as good idea.
+Could be done via override controller methods in derived Controller classes, but this doesn't look like a good idea. And actually, we repeat our thought that access control should be performed on the authorization server side. But for the more fine-grained access control, we could use `IHttpContextAccessor`, see [the issue](https://github.com/Wissance/WebApiToolkit/issues/54).
