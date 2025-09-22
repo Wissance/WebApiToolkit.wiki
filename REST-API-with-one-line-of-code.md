@@ -7,6 +7,7 @@ This page describes how to use and what limitations `Wissance.WebApiToolkit` has
 This feature imply following limitations:
 1. At the current version, the 1-line controller feature is working only with the `EntityFaramework` related manager class.
 2. For this feature, we are using [SimplifiedEfModelManager](https://github.com/Wissance/WebApiToolkit/blob/master/Wissance.WebApiToolkit/Wissance.WebApiToolkit.Ef/Managers/SimplifiedEfModelManager.cs) therefore `DTO` and `Entity` are the same class. This simplification reduces factory parameters. However, we will add one more option to pass the factory in a separate method too [see](https://github.com/Wissance/WebApiToolkit/issues/55)
+3. Temporarily we are not having authorization for one line controller until [this issue](https://github.com/Wissance/WebApiToolkit/issues/53) is resolved
 
 ## How to use
 
