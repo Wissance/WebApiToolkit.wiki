@@ -4,4 +4,4 @@ Modern application implies performing some additional operation after persistent
 
 ## Events
 
-Will be described when they are ready (watch [this milestone](https://github.com/Wissance/WebApiToolkit/milestone/7) for an issues), waiting for the new releases!
+Will be described when they are ready (watch [this milestone](https://github.com/Wissance/WebApiToolkit/milestone/7) for an issues), waiting for the [new releases](https://github.com/Wissance/WebApiToolkit/releases)!
