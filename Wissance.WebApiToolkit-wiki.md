@@ -37,7 +37,7 @@ Using `Wissance.WebApiToolkit.Ef` we can simplify all these steps and create con
 2. `Wissance.WebApiToolkit` has implementation of manager class that allows you **to run the most popular solution, **- `REST` Controllers with `EntityFramework` **quickly** and even [in 1 line of code](https://github.com/Wissance/WebApiToolkit/wiki/REST-API-with-one-line-of-code)
 3. Paging and sorting works with `Ef` out of the box
 4. GET-methods filtering allows extending filters to controllers using the same method of base class; therefore, it could be easily reused, and such extending is supported by `Swagger`, all parameters are displaying
-5. Contains file manager and implementation baseds on [Web Folder](add link) and [Cloud S3](add link)
+5. Contains file manager and implementation baseds on [Web Folder](https://github.com/Wissance/WebApiToolkit/wiki/File-management-(Web-folders,-S3-Cloud-services-and-other)#web-folders) and [Cloud S3](https://github.com/Wissance/WebApiToolkit/wiki/File-management-(Web-folders,-S3-Cloud-services-and-other)#aws-s3-compatible-cloud-services)
 
 ### 5 Examples
 
@@ -52,7 +52,7 @@ Fully prepared projects:
 Even we have in this solution [TestApp](https://github.com/Wissance/WebApiToolkit/tree/master/Wissance.WebApiToolkit/Wissance.WebApiToolkit.TestApp) project with very basic implementation of [`REST API`](https://github.com/Wissance/WebApiToolkit/tree/master/Wissance.WebApiToolkit/Wissance.WebApiToolkit.TestApp/Controllers) and [`gRPC`](https://github.com/Wissance/WebApiToolkit/tree/master/Wissance.WebApiToolkit/Wissance.WebApiToolkit.TestApp/WebServices/Grpc) services we have additional minimal examples in docs:
 1. [ReadOnly Controller](https://github.com/Wissance/WebApiToolkit/wiki/REST-Controllers-examples#11-readonly-rest-controller)
 2. [FullCRUD Controller](https://github.com/Wissance/WebApiToolkit/wiki/REST-Controllers-examples#12-fullcrud-rest-controller)
-3. [Bulk Controller](add)
+3. [Bulk Controller](https://github.com/Wissance/WebApiToolkit/wiki/REST-Controllers-examples#13-bulk-rest-controller)
 
 ### 5.2 gRPC
 
