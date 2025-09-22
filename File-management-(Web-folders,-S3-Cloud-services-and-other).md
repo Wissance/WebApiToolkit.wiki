@@ -8,4 +8,27 @@ Web Folder is a filesystem folder that is accessible by Web Application and expo
 
 ## AWS S3 compatible Cloud services
 
-S3 originally was an Amazon abbreviation, but AWS S3 services are supported by other cloud services like `Cloudflare R2` or `Yandex Object Storage`, therefore AWS-based implementation could be used for various services at the same time. See implementation [here](https://github.com/Wissance/WebApiToolkit/blob/master/Wissance.WebApiToolkit/Wissance.WebApiToolkit.AWS.S3/Managers/AWSCompatibleCloudFileStorageManager.cs)
+S3 originally was an Amazon abbreviation, but AWS S3 services are supported by other cloud services like `Cloudflare R2` or `Yandex Object Storage`, therefore AWS-based implementation could be used for various services at the same time. See implementation [here](https://github.com/Wissance/WebApiToolkit/blob/master/Wissance.WebApiToolkit/Wissance.WebApiToolkit.AWS.S3/Managers/AWSCompatibleCloudFileStorageManager.cs). Latter manager, like a `WebFolderFileManager` supports multiple storages, but in the case of S3 Cloud Service, it means a new connection to other cloud services. There are also example of how to use `AWSCompatibleCloudFileStorageManager` with Yandex, [see](https://github.com/Wissance/WebApiToolkit/blob/master/Wissance.WebApiToolkit/Wissance.WebApiToolkit.AWS.S3.Tests/Managers/TestAwsCompatibleCloudFileStorageManagerOnYandex.cs) . For proper test run there should be done the following:
+
+1. You should create setting.json file with content like (example):
+```json
+{
+    "AccessKey": "YassEZBPassMGzTelzassigfQ",
+     "SecretAccessKey": "YCMeYuWMassSWPBAasselV7assQ0assDNUassdkS"
+}
+```
+
+2. `Access` and `SecretAccessKey` must be related with an account with the `storage.editor` role.
+3. We are expecting 2 buckets - `y-s3-test-bucket` and `y-s3-test-bucket-2` to be created prior to tests being run.
+4. bucket `y-s3-test-bucket-2` must have the following file structure:
+```
+ /
+    --/artifacts
+    --/archives
+      --/txt
+        --/test_data.txt  (content: test_data:1234567890 qwertyuiopasdfghjklzxcvbnm)
+        --/test_data2.txt (content: 01234567890987654321)
+      --/bin
+      --/docs
+      --/src
+```
