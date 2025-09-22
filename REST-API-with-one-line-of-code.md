@@ -13,12 +13,12 @@ This feature imply following limitations:
 
 1. Prepare `Entity` class implemented `IModelIdentifiable<T>`
 2. Get a Controller `Assembly` via the [`AddSimplifiedAutoController`](https://github.com/Wissance/WebApiToolkit/blob/master/Wissance.WebApiToolkit/Wissance.WebApiToolkit.Ef/Extensions/ServiceCollectionExtensions.cs)
-and pass^
-* Class that derives `DbContext` (`EntityFramework`)
-* Name of Resource = Name of a Controller without the "Controller" suffix that is using in route -> `api/[Controller]`
-* enum that specifies controller type: `ReadOnly`|`FullCrud`|`Bulk`
+and pass:
+    * Class that derives `DbContext` (`EntityFramework`)
+    * Name of Resource = Name of a Controller without the "Controller" suffix that is using in route -> `api/[Controller]`
+    * enum that specifies controller type: `ReadOnly`|`FullCrud`|`Bulk`
 
-Example of an instantiation of a controller in one line, split to 2 for the better visual impression:
+Example of an instantiation of a controller in one line, split to 2 for the better visual perception:
 ```csharp
 private void ConfigureWebApi(IServiceCollection services)
 {
