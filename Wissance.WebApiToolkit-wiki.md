@@ -61,7 +61,7 @@ We have not yet so much examples for `gRPC` as for `REST API` but we anyway ther
 ### 6. FAQ
 
 1. How to use Authentication and Authorization ? See answer [here](https://github.com/Wissance/WebApiToolkit/wiki/Authentication-and-Authorization)
-2. Is this lib compatible with Swagger? + add answer
+2. Is this lib compatible with Swagger? See answer [here](https://github.com/Wissance/WebApiToolkit/wiki/Swagger-usage)
 3. How to add a custom (non-standard) method? + add answer
 4. How to implement event-driven logic? + add answer
 5. Could I use another database technology, not only the Entity Framework? + add answer
