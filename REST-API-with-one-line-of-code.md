@@ -30,5 +30,7 @@ private void ConfigureWebApi(IServiceCollection services)
 }
 ```
 
+The full example is [here](https://github.com/Wissance/WeatherControl/blob/master/WeatherControl/Wissance.WeatherControl.SemiAuto.WebApi/Startup.cs)
+
 
 
