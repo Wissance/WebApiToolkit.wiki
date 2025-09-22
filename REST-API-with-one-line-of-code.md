@@ -11,3 +11,24 @@ This feature imply following limitations:
 
 ## How to use
 
+1. Prepare `Entity` class implemented `IModelIdentifiable<T>`
+2. Get a Controller `Assembly` via the [`AddSimplifiedAutoController`](https://github.com/Wissance/WebApiToolkit/blob/master/Wissance.WebApiToolkit/Wissance.WebApiToolkit.Ef/Extensions/ServiceCollectionExtensions.cs)
+and pass^
+* Class that derives `DbContext` (`EntityFramework`)
+* Name of Resource = Name of a Controller without "Controller" suffix that is using in route -> `api/[Controller]`
+* enum that specifies controller type: `ReadOnly`|`FullCrud`|`Bulk`
+
+Example of a instantiation a controller in one line, split to 2 for the better visual impression:
+```csharp
+private void ConfigureWebApi(IServiceCollection services)
+{
+    ServiceProvider provider = services.BuildServiceProvider();
+    // in one line
+    Assembly stationControllerAssembly = services.AddSimplifiedAutoController<StationEntity, Guid, EmptyAdditionalFilters>(provider.GetRequiredService<ModelContext>(), "Station", ControllerType.FullCrud, null, provider.GetRequiredService<ILoggerFactory>());
+            
+    services.AddControllers().AddApplicationPart(sensorControllerAssembly).AddControllersAsServices();
+}
+```
+
+
+
