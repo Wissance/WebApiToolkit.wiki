@@ -61,14 +61,17 @@ public static class BookFactory
     }
 }
 ```
+In case of `BookEntity` we are not using `Context`, example of `Context` usage in factory for create `many-2-many` relations see [here](https://github.com/Wissance/WebApiToolkit/blob/master/Wissance.WebApiToolkit/Wissance.WebApiToolkit.TestApp/Factories/UserFactory.cs#L34) 
+
 
 4. Declare a manager class with a minimal amount of code
 ```csharp
-public class BookManager : EfModelManager<BookDto, BookEntity, int, EmptyAdditionalFilters>
+public class BookManager : EfModelManager<ModelContext, BookDto, BookEntity, int, EmptyAdditionalFilters>
 {
-    public BookManager(ModelContext dbContext, Func<CodeEntity, IDictionary<string, string>, bool> filterFunc, Func<BookEntity, BookDto> createFunc, 
-                           ILoggerFactory loggerFactory) 
-            : base(dbContext, filterFunc, createFunc, null, null, loggerFactory)
+    public BookManager(ModelContext dbContext, Func<CodeEntity, IDictionary<string, string>, bool> filterFunc, Func<BookEntity, BookDto> createResFunc, 
+                       Func<BookDto, ModelContext, BookEntity> createObjFunc, Action<BookDto, int, ModelContext, BookEntity> updateObjFunc,
+                       ILoggerFactory loggerFactory) 
+            : base(dbContext, filterFunc, createFunc, createObjFunc, updateObjFunc, loggerFactory)
         {
         } 
     
@@ -122,24 +125,24 @@ public static class BookFactory
         };
     }
 
-    public static BookEntity Create(BookDto dto)
+    public static BookEntity Create(BookDto dto, ModelContext context)
     {
-        BookEntity entity = new BookEntity()
+        return new BookEntity
         {
+            Id = dto.Id,
             Title = dto.Title,
             Authors = dto.Authors;
         };
-
-        return entity;
     }
 
-    public static void Update(BookDto data, int id, BookEntity entity)
+    public static void Update(BookDto dto, int id, ModelContext context, BookEntity entity)
     {
-        entity.Title = data.Title;
-        entity.Authors = data.Authors;
+        entity.Title = dto.Title;
+        entity.Authors = dto.Authors;
     }
 }
 ```
+In case of `BookEntity` we are not using `Context`, example of `Context` usage in factory for create `many-2-many` relations see [here](https://github.com/Wissance/WebApiToolkit/blob/master/Wissance.WebApiToolkit/Wissance.WebApiToolkit.TestApp/Factories/UserFactory.cs#L34) 
 
 Pass Create && Update function to manager class:
 ```csharp
