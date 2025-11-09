@@ -7,7 +7,8 @@
 Solution contains multiple projects, **the most important** are:
 1. [`Wissance.WebApiToolkit.Core`](https://github.com/Wissance/WebApiToolkit/tree/master/Wissance.WebApiToolkit/Wissance.WebApiToolkit.Core) core interfaces and classes that minimally depend on libs and frameworks that are not part of FCL.
 2. [`Wissance.WebApiToolkit.Ef`](https://github.com/Wissance/WebApiToolkit/tree/master/Wissance.WebApiToolkit/Wissance.WebApiToolkit.Ef) implementations of base Core interfaces based on **`EntityFramework`** for managing persistent data
-3. [`Wissance.WebApiToolkit.AWS.S3`](https://github.com/Wissance/WebApiToolkit/tree/master/Wissance.WebApiToolkit/Wissance.WebApiToolkit.AWS.S3) implementation of the [`IFileManager`](https://github.com/Wissance/WebApiToolkit/blob/master/Wissance.WebApiToolkit/Wissance.WebApiToolkit.Core/Managers/IFileManager.cs) and other utils for working with files and directories with different S3 Cloud services (`AWS`, `Cloudflare R2`, `Yandex` and many others compatible by `API` with `Amazon`)
+3. [`Wissance.WebApiToolkit.Data`](https://github.com/Wissance/WebApiToolkit/tree/master/Wissance.WebApiToolkit/Wissance.WebApiToolkit.Data) contains core data interfaces
+4. [`Wissance.WebApiToolkit.AWS.S3`](https://github.com/Wissance/WebApiToolkit/tree/master/Wissance.WebApiToolkit/Wissance.WebApiToolkit.AWS.S3) implementation of the [`IFileManager`](https://github.com/Wissance/WebApiToolkit/blob/master/Wissance.WebApiToolkit/Wissance.WebApiToolkit.Core/Managers/IFileManager.cs) and other utils for working with files and directories with different S3 Cloud services (`AWS`, `Cloudflare R2`, `Yandex` and many others compatible by `API` with `Amazon`)
 
 ### 3 Wissance.WebApiToolkit structure and components
 
