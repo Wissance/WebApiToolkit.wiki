@@ -21,7 +21,7 @@ There are following main concepts:
 2. All controller base operations are related to a specific `TObj` class (same for all operations).
 3. The result of the operation is represented with a `DTO`/`Message` object except for the `Delete` operation.
 4. There is an additional branch (file management) that does not yet have a generic controller (maybe in the future)
-5. Translation from `TObj` to `TRes` and back is performed by `Factory` classes
+5. Translation from `TObj` to `TRes` and back is performed by [`Factory`](https://github.com/Wissance/WebApiToolkit/wiki/Factories) classes
 
 Therefore the main algorithm to create Application with `WebApiToolkit`:
 Therefore, the main algorithm to create an application with `WebApiToolkit`:
@@ -66,3 +66,4 @@ We have not yet so much examples for `gRPC` as for `REST API` but we anyway ther
 3. How to add a custom (non-standard) method? See answer [here](https://github.com/Wissance/WebApiToolkit/wiki/Controller-and-Manager-Extension#extend-controller-and-add-additional-endpoints)
 4. How to implement event-driven logic? See answer [here](https://github.com/Wissance/WebApiToolkit/wiki/Event%E2%80%90driven-logic)
 5. Could I use another database technology, not only the `Entity Framework`? See answer [here](https://github.com/Wissance/WebApiToolkit/wiki/IModelManager-implementation-with-other-technologies)
+6. Is it possible to set many-2-many relations during `Create`/`Update` entities with `EntityFramework`? Yes, you could see [this page](https://github.com/Wissance/WebApiToolkit/wiki/Factories)
