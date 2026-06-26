@@ -1,6 +1,6 @@
 ### 1 Introduction
 
-This page contains examples of how to `Create` REST Controllers with `Wissance.WebApiToolkit`. See the controller Routes configuration [here](~/Rest-API-Routes)
+This page contains examples of how to `Create` REST Controllers with `Wissance.WebApiToolkit`. See the controller Routes configuration [here](./Rest-API-Routes)
 
 #### 1.1 ReadOnly REST Controller
 
