@@ -9,7 +9,7 @@ There are 3 types of Base Controllers:
 * [Full CRUD](https://github.com/Wissance/WebApiToolkit/blob/master/Wissance.WebApiToolkit/Wissance.WebApiToolkit.Core/Controllers/BasicCrudController.cs)
 * [BULK CRUD](https://github.com/Wissance/WebApiToolkit/blob/master/Wissance.WebApiToolkit/Wissance.WebApiToolkit.Core/Controllers/BasicBulkCrudController.cs)
 
-Every application controller derives from one of these base controllers. To switch one or more methods use `AllowedOperation` attribute, consider we are having CRUD `ProfileController` that must have only a `Read`, `Create` and `Update` operations, example below shows how to configure your controller:
+Every application controller derives from one of these base controllers. To switch one or more methods use [`AllowedOperation`](https://github.com/Wissance/WebApiToolkit/blob/master/Wissance.WebApiToolkit/Wissance.WebApiToolkit.Core/Attributes/AllowedOperationAttribute.cs) attribute, consider we are having CRUD [`ProfileController`](https://github.com/Wissance/WebApiToolkit/blob/master/Wissance.WebApiToolkit/Wissance.WebApiToolkit.TestApp/Controllers/ProfileController.cs) that must have only a `Read`, `Create` and `Update` operations, example below shows how to configure your controller:
 ```csharp
     [AllowedOperation(ControllerOperation.Read | ControllerOperation.ReadOne | 
                       ControllerOperation.Create  | ControllerOperation.Update)]
@@ -22,7 +22,7 @@ Every application controller derives from one of these base controllers. To swit
     }
 ```
 
-To make this feature work, a `AllowedOperationsConvention` MUST be passed to the AddControllers extension method in your `Startup`:
+To make this feature work, a [`AllowedOperationsConvention`](https://github.com/Wissance/WebApiToolkit/blob/master/Wissance.WebApiToolkit/Wissance.WebApiToolkit.Core/Operations/AllowedOperationsConvention.cs) MUST be passed to the [`AddControllers`](https://github.com/Wissance/WebApiToolkit/blob/master/Wissance.WebApiToolkit/Wissance.WebApiToolkit.TestApp/Startup.cs#L106) extension method in your `Startup`:
 ```csharp
 services.AddControllers(options =>
 {
