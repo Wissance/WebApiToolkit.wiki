@@ -9,7 +9,7 @@ There are 3 types of Base Controllers:
 * [Full CRUD](https://github.com/Wissance/WebApiToolkit/blob/master/Wissance.WebApiToolkit/Wissance.WebApiToolkit.Core/Controllers/BasicCrudController.cs)
 * [BULK CRUD](https://github.com/Wissance/WebApiToolkit/blob/master/Wissance.WebApiToolkit/Wissance.WebApiToolkit.Core/Controllers/BasicBulkCrudController.cs)
 
-Every application controller derives from one of these base controllers. To switch one or more methods use `AllowedOperation` attribute, consider we are having CRUD `ProfileController` that must have only a `Read`, `Create` and `Update` operations, example below shows how to configure you controller:
+Every application controller derives from one of these base controllers. To switch one or more methods use `AllowedOperation` attribute, consider we are having CRUD `ProfileController` that must have only a `Read`, `Create` and `Update` operations, example below shows how to configure your controller:
 ```csharp
     [AllowedOperation(ControllerOperation.Read | ControllerOperation.ReadOne | 
                       ControllerOperation.Create  | ControllerOperation.Update)]
@@ -22,15 +22,15 @@ Every application controller derives from one of these base controllers. To swit
     }
 ```
 
-To make this feature work a `AllowedOperationsConvention` MUST be passed to the AddControllers exyension method in you `Startup`:
+To make this feature work, a `AllowedOperationsConvention` MUST be passed to the AddControllers extension method in your `Startup`:
 ```csharp
 services.AddControllers(options =>
 {
     options.Conventions.Add(new AllowedOperationsConvention());
 });
 
-Calling endpoint that were not included by the attribute result with `MethodNotAllowed` status code
+Calling endpoints that were not included by the attribute result with the `MethodNotAllowed` status code
 
 ```
-This configuration also affect OpenAPI Exploration, see:
+This configuration also affects `OpenAPI Exploration`, see:
 <img alt="Profile does not contain DELETE method" src="https://github.com/user-attachments/assets/72cb4afa-66bf-465b-a1da-896d218a32a5" />
