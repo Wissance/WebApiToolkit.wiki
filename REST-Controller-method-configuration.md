@@ -21,3 +21,16 @@ Every application controller derives from one of these base controllers. To swit
         }
     }
 ```
+
+To make this feature work a `AllowedOperationsConvention` MUST be passed to the AddControllers exyension method in you `Startup`:
+```csharp
+services.AddControllers(options =>
+{
+    options.Conventions.Add(new AllowedOperationsConvention());
+});
+
+Calling endpoint that were not included by the attribute result with `MethodNotAllowed` status code
+
+```
+This configuration also affect OpenAPI Exploration, see:
+<img alt="Profile does not contain DELETE method" src="https://github.com/user-attachments/assets/72cb4afa-66bf-465b-a1da-896d218a32a5" />
